@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catálogo Responsivo</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="manifest" href="manifest.json"/>
+  <meta name="theme-color" content="#333"/>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img
+        alt="Logo"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><rect width='100%' height='100%' fill='%23333'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-size='28' fill='%23fff'>LOGO</text></svg>"
+      />
+    </div>
+    <nav class="menu" id="menu">
+      <a href="#">Catálogo</a>
+      <a href="#">Sobre</a>
+      <a href="#">Contato</a>
+    </nav>
+    <div class="hamburger" id="hamburger">☰</div>
+  </header>
+
+  <section class="banner">
+    <img
+      alt="Banner"
+      src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='400'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23555'/><stop offset='100%' stop-color='%23999'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><text x='50%' y='50%' font-size='48' fill='%23ffffff' text-anchor='middle' dominant-baseline='middle'>BANNER</text></svg>"
+    />
+  </section>
+
+  <main class="produtos">
+    <div class="produto">
+      <img
+        alt="Produto 1"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='100%' height='100%' fill='%23ececec'/><text x='50%' y='50%' font-size='22' fill='%23666' text-anchor='middle' dominant-baseline='middle'>Produto%201</text></svg>"
+      />
+      <h3>Produto XYZ</h3>
+      <p>R$ 100,00</p>
+    </div>
+
+    <div class="produto">
+      <img
+        alt="Produto 2"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='100%' height='100%' fill='%23e5f1ff'/><text x='50%' y='50%' font-size='22' fill='%23355' text-anchor='middle' dominant-baseline='middle'>Produto%202</text></svg>"
+      />
+      <h3>Produto XYZ</h3>
+      <p>R$ 120,00</p>
+    </div>
+
+    <div class="produto">
+      <img
+        alt="Produto 3"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='100%' height='100%' fill='%23fff1e5'/><text x='50%' y='50%' font-size='22' fill='%23663' text-anchor='middle' dominant-baseline='middle'>Produto%203</text></svg>"
+      />
+      <h3>Produto XYZ</h3>
+      <p>R$ 90,00</p>
+    </div>
+
+    <div class="produto">
+      <img
+        alt="Produto 4"
+        src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><rect width='100%' height='100%' fill='%23eafbee'/><text x='50%' y='50%' font-size='22' fill='%23364' text-anchor='middle' dominant-baseline='middle'>Produto%204</text></svg>"
+      />
+      <h3>Produto XYZ</h3>
+      <p>R$ 150,00</p>
+    </div>
+  </main>
+
+  <footer>
+    <p>XYZ Company © 2025</p>
+    <p>Telefone: (00) 9999-9999</p>
+    <div class="social">
+      <a href="#" aria-label="Facebook">🔵</a>
+      <a href="#" aria-label="Instagram">🟣</a>
+      <a href="#" aria-label="WhatsApp">🟢</a>
+    </div>
+  </footer>
+
+  <script>
+    // Menu mobile
+    const hamburger = document.getElementById("hamburger");
+    const menu = document.getElementById("menu");
+    hamburger.addEventListener("click", () => {
+      menu.classList.toggle("active");
+    });
+
+    // Registrar service worker PWA (só funciona em https ou localhost)
+    if (location.protocol.startsWith("http") && "serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./service-worker.js");
+    }
+  </script>
+</body>
+</html>
